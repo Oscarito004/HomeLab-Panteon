@@ -1,0 +1,24 @@
+services:
+  frigate:
+    container_name: frigate
+    image: ghcr.io/blakeblackshear/frigate:stable
+    restart: unless-stopped
+    privileged: true
+    shm_size: "256mb"
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /opt/frigate/yolo-model:/yolo-model
+      - /opt/frigate/config:/config
+      - /mnt/ha-compartido/frigate/media:/media/frigate
+    ports:
+      - "5000:5000"
+    environment:
+      - FRIGATE_RTSP_PASSWORD=041105**
+    networks:
+      - frigate-net
+
+networks:
+  frigate-net:
+    driver: bridge
